@@ -22,6 +22,7 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               Text("Atelier 4 - StatefulWidget"),
               SizedBox(height: 20),
+              Text("La valeur du compteur est : $compteur"),
               SizedBox(height: 10),
                ElevatedButton(
                 onPressed: () {
@@ -31,14 +32,45 @@ class _MyWidgetState extends State<MyWidget> {
                      },
                      child: Text("Incrémenter"),
                      ),
-                     ],
+                     SizedBox(height: 20),
+                      Row(
+                         mainAxisAlignment: MainAxisAlignment.center,
+                         children: [
+                           ElevatedButton(
+                            onPressed: () {
+                              setState(() {
+                                compteur--;
+                                });
+                                },
+                                child: Text("-"),
+                                ),
+                                SizedBox(width: 10),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      compteur = 0;
+                                      });
+                                      },
+                                      child: Text("Réinitialiser"),
+                                      ),
+                                      SizedBox(width: 10),
+                                      ElevatedButton(
+                                        onPressed: () {
+                                          setState(() {
+                                            compteur++;
+                                            });
+                                            },
+                                            child: Text("+"),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                        }
 
-                     
-                    
 
-          ),
-        ),
-      ),
-    );
-  }
-}
+  
